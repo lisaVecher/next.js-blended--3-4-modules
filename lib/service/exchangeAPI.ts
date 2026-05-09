@@ -7,7 +7,13 @@ const instance = axios.create({
   headers: { apikey: apiKey ?? '' },
 });
 
-export const exchangeCurrency = async (credentials) => {
+type ExchangeCredentials = {
+  to: string;
+  from: string;
+  amount: number;
+};
+
+export const exchangeCurrency = async (credentials: ExchangeCredentials) => {
   const {
     data: { query, info, result },
   } = await instance.get('/convert', {
@@ -17,8 +23,12 @@ export const exchangeCurrency = async (credentials) => {
   return { ...query, rate: info.rate, result };
 };
 
-export const latestRates = async (baseCurrency) => {
-  const { data } = await instance.get(`/latest?symbols&base=${baseCurrency}`);
+export const latestRates = async (baseCurrency: string): Promise<[string, number][]> => {
+  const { data } = await instance.get('/latest', {
+    params: {
+      base: baseCurrency,
+    },
+  });
 
-  return Object.entries(data.rates);
+  return Object.entries(data.rates) as [string, number][];
 };

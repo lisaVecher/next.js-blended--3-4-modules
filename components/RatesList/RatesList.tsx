@@ -1,6 +1,15 @@
 import styles from './RatesList.module.css';
 
-export default function RatesList({ rates }) {
+type Rate = {
+  key: string;
+  value: string;
+};
+
+type RatesListProps = {
+  rates: Rate[];
+};
+
+export default function RatesList({ rates }: RatesListProps) {
   return (
     <ul className={styles.list}>
       {rates.map(({ key, value }) => (
